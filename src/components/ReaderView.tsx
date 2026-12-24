@@ -1198,24 +1198,29 @@ export function ReaderView({
         )}
 
         {/* 安卓离线 App 下载 */}
-        <div
-          className="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px]"
-          style={{ borderColor: 'var(--border-hairline)', color: 'var(--ink-muted)' }}
-        >
-          <span>完整 66 卷经文与研读资料库 · 支持离线阅读</span>
-          <a
-            href="https://github.com/preasong322-svg/77777777/releases/latest/download/app-debug.apk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[13px] font-medium transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: '#FFFFFF',
-            }}
+                {!(typeof window !== 'undefined' && (
+          window.matchMedia?.('(display-mode: standalone)').matches ||
+          (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
+        )) && (
+          <div
+            className="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px]"
+            style={{ borderColor: 'var(--border-hairline)', color: 'var(--ink-muted)' }}
           >
-            下载安卓 App (.apk)
-          </a>
-        </div>
+            <span>完整 66 卷经文与研读资料库 · 支持离线阅读</span>
+            <a
+              href="https://github.com/preasong322-svg/-/releases/latest/download/app-debug.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[13px] font-medium transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: '#FFFFFF',
+              }}
+            >
+              下载安卓 App (.apk)
+            </a>
+          </div>
+        )}
       </main>
 
       {/* Study Drawer — only opens when user explicitly clicks 「查看研读」 */}
